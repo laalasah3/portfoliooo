@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murala Lakshmi Laalasa | Interactive Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff7eb3;
+            --secondary: #7afcff;
+            --bg: #0b0e14;
+            --card-bg: #161b22;
+            --text: #e6edf3;
+            --text-dim: #8b949e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; scroll-behavior: smooth; line-height: 1.6; }
+
+        /* Navigation */
+        nav { display: flex; justify-content: space-between; padding: 1.5rem 8%; position: fixed; width: 100%; top: 0; background: rgba(11, 14, 20, 0.8); backdrop-filter: blur(12px); z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-weight: 800; font-size: 1.4rem; color: var(--primary); letter-spacing: -1px; }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero & Girl Character */
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding-top: 60px; }
+        
+        .char-box { position: relative; width: 200px; height: 240px; margin-bottom: 2rem; }
+        .girl { position: relative; width: 100%; height: 100%; animation: float 5s ease-in-out infinite; }
+        
+        .hair-back { position: absolute; width: 180px; height: 210px; background: #1a1a1a; border-radius: 90px 90px 30px 30px; top: 10px; left: 10px; }
+        .hair-front { position: absolute; width: 150px; height: 80px; background: #1a1a1a; border-radius: 75px 75px 0 0; top: 10px; left: 25px; z-index: 3; }
+        .face { position: absolute; width: 130px; height: 150px; background: #ffdbac; border-radius: 65px 65px 55px 55px; top: 40px; left: 35px; z-index: 2; border-bottom: 2px solid rgba(0,0,0,0.1); }
+        
+        .eyes-wrap { position: absolute; top: 75px; left: 30px; width: 70px; display: flex; justify-content: space-between; z-index: 4; }
+        .eye { width: 20px; height: 20px; background: white; border-radius: 50%; position: relative; overflow: hidden; border: 1.5px solid #1a1a1a; }
+        .pupil { width: 9px; height: 9px; background: #1a1a1a; border-radius: 50%; position: absolute; top: 30%; left: 30%; }
+        
+        .blush { position: absolute; width: 15px; height: 8px; background: rgba(255, 126, 179, 0.3); border-radius: 50%; top: 95px; }
+        .blush.l { left: 15px; } .blush.r { right: 15px; }
+        
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* Sections Styling */
+        section { padding: 100px 10%; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 2.2rem; margin-bottom: 3rem; color: var(--primary); display: flex; align-items: center; gap: 15px; }
+        h2::after { content: ''; height: 1px; flex: 1; background: rgba(255,255,255,0.1); }
+
+        /* About Section */
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-text p { font-size: 1.1rem; color: var(--text-dim); margin-bottom: 1.5rem; }
+
+        /* Skills Section */
+        .skills-container { display: flex; flex-wrap: wrap; gap: 12px; }
+        .skill-tag { background: var(--card-bg); padding: 12px 24px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.05); font-weight: 500; color: var(--secondary); transition: 0.3s; cursor: default; }
+        .skill-tag:hover { border-color: var(--primary); transform: translateY(-3px); background: #1c2128; }
+
+        /* Contact Section */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .details { display: flex; flex-direction: column; gap: 1.5rem; }
+        .item { display: flex; align-items: center; gap: 1.2rem; }
+        .item i { font-size: 1.1rem; color: var(--primary); width: 45px; height: 45px; background: var(--card-bg); display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+        
+        .social-row { display: flex; gap: 1rem; margin-top: 1rem; }
+        .social-btn { display: flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 8px; background: var(--card-bg); color: var(--text); text-decoration: none; border: 1px solid rgba(255,255,255,0.05); transition: 0.3s; font-size: 0.9rem; }
+        .social-btn:hover { background: #1c2128; border-color: var(--primary); transform: translateY(-2px); }
+        .social-btn i { font-size: 1.2rem; }
+        .social-btn.github:hover i { color: #f0f6fc; }
+        .social-btn.linkedin:hover i { color: #0077b5; }
+
+        form { background: var(--card-bg); padding: 2.5rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        .field { margin-bottom: 1.5rem; }
+        input, textarea { width: 100%; padding: 1rem; background: var(--bg); border: 1px solid #30363d; border-radius: 8px; color: white; outline: none; }
+        input:focus, textarea:focus { border-color: var(--primary); }
+        button { width: 100%; padding: 1rem; background: var(--primary); border: none; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        button:hover { filter: brightness(1.1); transform: scale(1.01); }
+
+        @media (max-width: 850px) {
+            .about-content, .contact-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            h1 { font-size: 2.5rem; }
+            .social-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Laalasa</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="char-box">
+            <div class="girl">
+                <div class="hair-back"></div>
+                <div class="face">
+                    <div class="blush l"></div>
+                    <div class="blush r"></div>
+                    <div class="eyes-wrap">
+                        <div class="eye"><div class="pupil"></div></div>
+                        <div class="eye"><div class="pupil"></div></div>
+                    </div>
+                </div>
+                <div class="hair-front"></div>
+            </div>
+        </div>
+        <h1 style="font-size: 3.5rem; margin-bottom: 0.5rem;">I'm Murala Lakshmi Laalasa</h1>
+        <p style="color: var(--secondary); font-size: 1.2rem; font-weight: 500;">Information Technology Student</p>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Hello! I'm Murala Lakshmi Laalasa </p>
+                <p>I'm an enthusiastic information technology student learning and working on real world projects </p>
+            </div>
+            <div style="background: var(--card-bg); padding: 2rem; border-radius: 20px; text-align: center;">
+                <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid rgba(255,255,255,0.05);">
+                <p style="color: var(--primary); font-weight: bold; font-size: 2rem;">3+</p>
+                <p style="color: var(--text-dim);">Projects Completed</p>
+            </div>
+        </div>
+    </section>
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="skills-container">
+            <span class="projects-tag">ChatByte</span>
+            <p>An Android Bluethooth based offline Communication App that allows users to communicate without internet i low connectivity areas</p>
+            <span class="projects-tag">FarmFresh </span>
+            <p>A website that allows farmers to directly connect with consumers without involvement of an mediator to get maximum profit for farmers </p>
+            <span class="projects-tag">Memory Game</span>
+            <p>Made a small memory game using html, css, and javascript that allowss players match 3 similar cards</p>
+        </div>
+
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-container">
+            <span class="skill-tag">HTML / CSS</span>
+            <span class="skill-tag">JavaScript </span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Android Studio</span>
+            <span class="skill-tag">DBMS</span>
+            <span class="skill-tag">Git / GitHub</span>
+        </div>
+        <h2>Soft Skills</h2>
+        <div class="skills-container">
+            <span class="skill-tag">Problem soving </span>
+            <span class="skill-tag">Team Collaboraton </span>
+            <span class="skill-tag">Leadership </span>
+            <span class="skill-tag">Communication</span>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-grid">
+            <div class="details">
+                <p style="color: var(--text-dim); margin-bottom: 0.5rem;">I'm currently available for work opportunities. Let's talk!</p>
+                
+                <div class="item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <p style="color: var(--text-dim); font-size: 0.8rem;">Email Address</p>
+                        <p>laalasalakshmi205@gmai.com</p>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <p style="color: var(--text-dim); font-size: 0.8rem;">Current Location</p>
+                        <p>Vijayawada, India</p>
+                    </div>
+                </div>
+
+                <p style="color: var(--text-dim); font-size: 0.9rem; margin-top: 1rem;">Social Profiles</p>
+                <div class="social-row">
+                    <a href="https://github.com/laalasah3" target="_blank" class="social-btn github">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                    <a href="https://linkedin.com/in/laalasa-murala-3445bb320" target="_blank" class="social-btn linkedin">
+                        <i class="fa-brands fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+
+            <!--<form id="contactForm">
+             <div class="field"><input type="text" placeholder="Full Name" required></div>
+                <div class="field"><input type="email" placeholder="Email Address" required></div>
+                <div class="field"><textarea rows="5" placeholder="Your Message..." required></textarea></div>
+                <button type="submit">Deploy Message</button>
+            </form>
+        </div>
+    </section>-->
+
+    <script>
+        // Eye-Tracking Logic
+        const pupils = document.querySelectorAll('.pupil');
+        document.addEventListener('mousemove', (e) => {
+            pupils.forEach(pupil => {
+                const rect = pupil.getBoundingClientRect();
+                const eyeX = rect.left + rect.width / 2;
+                const eyeY = rect.top + rect.height / 2;
+                const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+                const distance = 4;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+                pupil.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(sec => {
+            if(sec.id !== 'home') {
+                sec.style.opacity = '0';
+                sec.style.transform = 'translateY(40px)';
+                sec.style.transition = '0.8s ease-out';
+                observer.observe(sec);
+            }
+        });
+
+        // Form Submit Simulation
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerText = 'Transmitting...';
+            setTimeout(() => {
+                alert('Message received! I will get back to you shortly.');
+                btn.innerText = 'Deploy Message';
+                e.target.reset();
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
